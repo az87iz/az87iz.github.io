@@ -106,3 +106,16 @@ kbd{font:600 14px Figtree,sans-serif;border:1px solid var(--line);border-bottom-
 .stage{background:#070a08}.stage.band{padding-block:clamp(20px,2.6vw,36px)}.stage .in{max-width:1320px}
 @media(max-width:860px){.tiles,.prose{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:560px){.nav a:first-child{width:100%}}
+
+/* home: the name fills the page width */
+.top .in{container-type:inline-size}
+.name{font-size:clamp(56px,13cqw,163px);line-height:.92;letter-spacing:-.035em;white-space:nowrap;margin-left:-.04em}
+body:has(.name) .nav{justify-content:flex-end}body:has(.name) .nav a:first-child{display:none}
+.top .open{margin-top:clamp(24px,3vw,40px);align-items:start}.top .open>div>p{max-width:44ch}
+.top .open>div:first-child p:first-child{margin-top:0}
+.links.hello{margin-top:28px}.links.hello a{color:#fff}.links.hello a.btn{background:#fff;color:var(--deep)}
+#tablehead{display:flex;gap:8px 24px;align-items:center;justify-content:space-between;margin-bottom:16px}
+#tablehead p{margin:0;min-height:0}#rack{margin:0;flex:none}
+@media(max-width:600px){.name{font-size:24cqw}.name span{display:block}body:has(.name) .nav{column-gap:18px;font-size:16px}}
+.top #table{height:clamp(360px,34vw,440px)}
+@media(max-width:860px){body:has(.name) .nav{justify-content:flex-start}#tablehead{flex-wrap:wrap}.top #table{height:min(112vw,520px)}}

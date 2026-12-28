@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>General Assembly projects · Abdulaziz Alhasan</title>
+<meta name="claude:search" content="Three projects from a data science bootcamp, with charts: a rent predictor for Bahrain, an analysis of non-oil exports and a recipe manager app. Green and white. Also known as a bootcamp portfolio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Figtree:wght@400;600&display=swap">
+<link rel="stylesheet" href="site.css">
+
+</head>
+<body>
+<nav class="nav" aria-label="Main"><a href="index.html">Abdulaziz Alhasan</a><a href="university.html">University projects</a><a href="bootcamp.html" aria-current=page>General Assembly</a><a href="about.html">About</a></nav>
+
+<header class="band head"><div class="in"><h1>General Assembly projects</h1><p>From the data science bootcamp I started in November 2026.</p></div></header>
+<main><section class="band"><div class="in">
+<article style="border-top:0;padding-top:0"><div class="t"><h3>Predicting rents in Bahrain</h3><p>For a Kaggle competition, I trained a model on 27,763 rental listings to predict monthly rent. The final version is off by about BD 98 on average, down from BD 149 for my first attempt.</p><p>The useful find came from studying the misses. All ten of the worst predictions were whole buildings, so I gave those listings their own features and blended two models.</p><p class="with">Python, XGBoost, scikit-learn, pandas</p><div class="links"><a href="https://github.com/az87iz/PROJECT-3-THE-MACHINE-LEARNING-COMPETITION">Code on GitHub</a></div></div><figure><figcaption>Average error per listing, in dinars (lower is better)</figcaption><div class="row"><span>First attempt</span><div class="track"><i style="width:80.0%"></i><b>148.89</b></div></div><div class="row"><span>XGBoost</span><div class="track"><i style="width:53.7%"></i><b>99.99</b></div></div><div class="row"><span>Added keywords</span><div class="track"><i style="width:53.6%"></i><b>99.80</b></div></div><div class="row"><span>Whole buildings</span><div class="track"><i style="width:52.5%"></i><b>97.78</b></div></div><div class="row hot"><span>Final blend</span><div class="track"><i style="width:52.4%"></i><b>97.59</b></div></div></figure></article>
+<article><div class="t"><h3>How much Bahrain’s exports lean on aluminium</h3><p>Non-oil exports grew 86% in two years, and aluminium made up 58% of that growth. When its value per kilo fell in late 2022, total exports dropped 7% even though other goods kept growing.</p><p>We cleaned and analysed 147,612 monthly export records to get there, then turned the results into recommendations and a presentation.</p><p class="with">Made with Hassan Ghassan. Python, pandas, seaborn</p><div class="links"><a href="https://github.com/az87iz/Bahrain-Exports-Project">Notebook and slides</a></div></div>
+<figure class="stack"><figcaption>Non-oil exports, BD billion, with aluminium’s share in red</figcaption><div class="row"><span>2020</span><div class="track"><i class="al" style="width:13.7%">34%</i><i style="width:26.6%"></i><b>3.06</b></div></div><div class="row"><span>2022</span><div class="track"><i class="al" style="width:33.75%">45%</i><i style="width:41.25%"></i><b>5.69</b></div></div><p class="note">Source: Bahrain Open Data Portal</p></figure></article>
+<article><div class="t"><h3>Recipe manager</h3><p>Tell it what’s in your kitchen and it ranks what you can cook, with a shopping list for the rest. You can add, search and rate your own recipes too.</p><p class="with">Python, Streamlit</p></div><div class="links"><a class="btn" href="https://recipemanagerabdulaziz.streamlit.app/">Open the app</a><a href="https://youtu.be/NXPUsR0-kpA">Watch the demo</a><a href="https://github.com/az87iz/Recipe_manager_Proj_1_Abdulaziz">Code</a></div></article>
+</div></section></main>
+<footer id="contact" class="band"><div class="in">
+<div><h2>Say hello</h2><p>LinkedIn is the best place to reach me.</p></div>
+<ul><li><a href="https://www.linkedin.com/in/abdulaziz-alhasan/">LinkedIn</a></li><li><a href="https://github.com/az87iz">GitHub</a></li></ul>
+</div></footer>
+
+</body>
+</html>

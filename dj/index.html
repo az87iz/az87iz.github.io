@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two-deck DJ app · Abdulaziz Alhasan</title>
+<meta name="claude:search" content="A working two-deck DJ desk: load demo tracks or your own audio files, then play, pause, loop, mute, change speed and add reverb, with waveforms and a searchable playlist. Dark mixing desk on a green page. Also known as a virtual DJ mixer or turntable app.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Figtree:wght@400;600&display=swap">
+<link rel="stylesheet" href="../site.css">
+<style>
+#app{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));color:#fff;font-size:15px;user-select:none;-webkit-user-select:none}
+#app button{font:600 14px Figtree,sans-serif;color:#fff;background:#263238;border:1px solid #8b979c;border-radius:6px;min-height:44px;cursor:pointer;padding:0 12px}#app button:hover{filter:brightness(1.2)}#app button:active{filter:brightness(.85)}
+.deck,#list{border:2px solid #fff;background:linear-gradient(135deg,#000,#555);padding:12px}.deck.drop{outline:4px solid #90ee90;outline-offset:-4px}.deck.loading canvas{opacity:.4}
+.deck canvas{display:block;width:100%;height:120px;border:1px solid #808080}.deck p{text-align:center;margin:4px auto 0;font-size:14px}
+.posrow{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;align-items:center;margin-top:8px}.deck output{border:1px solid #8b979c;font-size:13px;text-align:center;font-variant-numeric:tabular-nums;padding:1px 4px}
+.pos{position:relative;height:44px;cursor:pointer;touch-action:none}.pos::before,.pos i{content:"";position:absolute;left:0;top:19px;height:6px;border-radius:3px;background:#263238;width:100%}.pos i{background:orange;width:calc(var(--v)*100%)}.pos b{position:absolute;top:14px;left:calc(var(--v)*100%);margin-left:-8px;width:16px;height:16px;border-radius:50%;background:#42a2c8}
+.knobs{display:grid;grid-template-columns:1fr 1.3fr 1fr 1fr;gap:10px;margin-top:12px}
+.knob{position:relative;display:grid;justify-items:center;cursor:ns-resize;touch-action:none}.knob svg{width:88px;max-width:100%}.knob path{fill:none;stroke:#263238;stroke-width:7;stroke-linecap:round}
+.knob i{position:absolute;left:50%;top:0;width:88px;height:88px;margin-left:-44px;rotate:calc(-137deg + var(--v)*274deg)}.knob i::after{content:"";position:absolute;left:36px;top:-2px;width:16px;height:16px;border-radius:50%;background:#fff}.vol i::after{background:#ff0}
+.speed{position:relative;height:112px;border:1px solid #8b979c;cursor:ns-resize;touch-action:none;display:grid;place-items:center}.speed i{position:absolute;inset:auto 0 0;height:calc(var(--v)*100%);background:#1c2a33}.speed output{position:relative;border:0}
+.two{display:grid;gap:10px;align-content:start}#app [data-b=mute]{background:#555}#app [data-b=loop][aria-pressed=true]{background:green}#app [data-b=mute][aria-pressed=true]{background:#e00000}
+.main{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0 14px}#app [data-b=play]{background:#000}#app [data-b=pause]{background:#e00000}#app [data-b=reverb]{background:#1414ff}#app [data-b=reverb][aria-pressed=true]{box-shadow:0 0 0 3px #fff,0 0 20px 4px #6a7dff}
+#list{grid-column:1/-1}.bar{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px}#search{font:16px Figtree,sans-serif;background:#263238;color:#fff;border:1px solid #8b979c;padding:0 12px;min-height:44px;border-radius:0}#app .bar button{line-height:1.1;font-size:13px}
+.th,.tr{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,84px);gap:6px;align-items:center;padding:3px 8px}.th{background:#444;font-weight:600;margin-top:10px;min-height:32px}.th span+span{text-align:center}#tracks{min-height:200px;background:#263238}.tr{background:#a9a9a9;color:#000;border-bottom:1px solid #777}.tr.picked{background:orange}.tr span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#tracks p{padding:20px;text-align:left;margin:0}
+.foot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}#status{flex:1 1 200px}
+@media(max-width:860px){#app{grid-template-columns:minmax(0,1fr)}.stage.band{padding-inline:8px}}
+@media(max-width:520px){.th,.tr{grid-template-columns:minmax(0,1fr) repeat(3,58px);gap:4px;padding-inline:4px}#app .tr button{padding:0;font-size:13px}.knobs{gap:6px}#app .two button{padding:0}.knob svg,.knob i{width:72px}.knob i{height:72px;margin-left:-36px}.knob i::after{left:28px}}</style>
+</head>
+<body>
+<nav class="nav" aria-label="Main"><a href="../index.html">Abdulaziz Alhasan</a><a href="../university.html" aria-current=page>University projects</a><a href="../bootcamp.html">General Assembly</a><a href="../about.html">About</a></nav>
+
+<header class="band head"><div class="in"><h1>Two-deck DJ app</h1><p>My C++ desktop app, rebuilt so it runs here. Load a track on each deck, press play, and mix.</p><p class="with">Original: C++ and JUCE. This version: JavaScript and Web Audio</p></div></header>
+<main><section class="band stage"><div class="in"><div id="app"><div class="deck" id="d1"></div><div class="deck" id="d2"></div>
+<div id="list"><div class="bar"><input id="search" type="search" aria-label="Search the playlist"><button id="az" aria-label="Sort A to Z">Sort<br>A-Z</button><button id="za" aria-label="Sort Z to A">Sort<br>Z-A</button></div>
+<div class="th"><span>Track Title</span><span>Deck 1</span><span>Deck 2</span><span>Delete</span></div><div id="tracks"></div>
+<div class="foot"><button id="load">Load File</button><button id="shuffle">Shuffle</button><span id="status" role="status">Load a track on each deck to begin.</span></div><input id="pick" type="file" accept="audio/*" multiple hidden></div></div></div></section>
+<section class="band"><div class="in">
+<div class="prose"><h2>How to use it</h2><ul><li>Press Load 1 or Load 2 beside a track to put it on that deck, or drop your own audio file onto a deck.</li><li>Drag the Volume and Reverb knobs up or down. Reverb only sounds once its blue button is on.</li><li>Speed goes from 0 to 2 and changes the pitch too, like a record.</li><li>Shuffle picks a random track and a random deck.</li></ul></div>
+<div class="prose"><h2>How the original works</h2><div><p>Each deck has its own audio player, which streams the file through a resampler for speed and then a reverb. A mixer adds the two decks together.</p><p>I added the reverb, loop, mute, replay, search, sorting and shuffle on top of the basic player. The playlist is saved, so it’s still there next time you open the app.</p></div></div>
+<div class="prose"><h2>What’s different here</h2><div><p>The controls, layout and reverb settings follow the original. The four demo tracks are generated by the page. Files you add stay in your browser and aren’t uploaded.</p></div></div>
+<div class="prose"><h2>The desktop version</h2><img class="shot" src="../img/dj.jpg" width="1276" height="442" loading="lazy" alt="The original C++ app with two loaded decks and a playlist"></div>
+</div></section></main>
+<footer id="contact" class="band"><div class="in">
+<div><h2>Say hello</h2><p>LinkedIn is the best place to reach me.</p></div>
+<ul><li><a href="https://www.linkedin.com/in/abdulaziz-alhasan/">LinkedIn</a></li><li><a href="https://github.com/az87iz">GitHub</a></li></ul>
+</div></footer>
+<script src="dj.js"></script>
+</body>
+</html>

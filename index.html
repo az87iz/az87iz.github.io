@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Abdulaziz Alhasan</title>
+<meta name="claude:search" content="Personal portfolio website of a computer science graduate who builds apps, machine learning models and games. The opening screen is a playable snooker table where each ball opens a project page; below it are projects that run in the browser, including a Django site, a DJ desk and an escape room. Green baize, chalk white and red. Also known as a developer portfolio or personal site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Figtree:wght@400;600&display=swap">
+<link rel="stylesheet" href="site.css">
+
+</head>
+<body>
+<nav class="nav" aria-label="Main"><a href="index.html">Abdulaziz Alhasan</a><a href="university.html">University projects</a><a href="bootcamp.html">General Assembly</a><a href="about.html">About</a></nav>
+
+<header class="top band"><div class="in"><div class="open">
+<div><h1>I build apps, models and games.</h1>
+<p>I’m Abdulaziz, a computer science graduate in Bahrain. Every ball on this table is something I made.</p>
+<p id="say" aria-live="polite">Pull back the white ball and let go to play a shot, or click any ball to open the project.</p>
+<button id="rack" type="button">Rack them again</button></div>
+<div id="table"><svg aria-hidden="true"><path id="marks" fill="none" stroke="#ffffff70" stroke-width="2"/><line id="aim" stroke="#fff" stroke-width="2" stroke-dasharray="3 7"/><line id="stick" stroke="#e0b47c" stroke-width="9" stroke-linecap="round"/></svg></div>
+</div></div></header>
+<main>
+<section class="band dark"><div class="in"><div class="t"><h2>Gatiya <span lang="ar" dir="rtl">قطية</span></h2>
+<p>A phone app that splits the cost of a group trip. One person logs what everyone spends, and Gatiya works out who owes whom in as few payments as it can.</p>
+<p>Photograph a receipt and AI lists the items, so each person pays for what they ordered.</p>
+<div class="links"><a class="btn" href="gatiya.html">How it works</a></div></div><div class="phones"><img src="img/02-overview.jpg" width="585" height="1266" alt="Gatiya overview: BHD 305.500 spent, with each person’s balance"><img src="img/07-items.jpg" width="585" height="1266" alt="Receipt items, each with the names of the people sharing it"><img src="img/04-settle.jpg" width="585" height="1266" alt="Settle up screen with three suggested payments"></div></div></section>
+<section class="band"><div class="in"><h2>University projects you can use right here</h2><div class="tiles"><div class="tile"><a class="pic" href="closing-time/index.html" tabindex="-1" aria-hidden="true"><img src="img/closing-time.jpg" alt="" loading="lazy"></a><h3>Closing Time</h3><p>A VR escape room set in a supermarket at night. I rebuilt its puzzles for the browser, so you can play without a headset.</p><div class="links"><a class="btn" href="closing-time/index.html">Play Closing Time</a></div></div><div class="tile"><a class="pic" href="elearning/index.html" tabindex="-1" aria-hidden="true"><img src="img/elearning-live.jpg" alt="" loading="lazy"></a><h3>eLearning platform</h3><p>A Django site where teachers run courses and students enrol, post and chat. The real project runs inside the page.</p><div class="links"><a class="btn" href="elearning/index.html">Use the site</a></div></div><div class="tile"><a class="pic" href="dj/index.html" tabindex="-1" aria-hidden="true"><img src="img/dj-live.jpg" alt="" loading="lazy"></a><h3>Two-deck DJ app</h3><p>My C++ mixing desk, rebuilt for the browser with the same controls. Load two tracks, or your own, and mix.</p><div class="links"><a class="btn" href="dj/index.html">Open the decks</a></div></div><div class="tile"><a class="pic" href="reviews/index.html" tabindex="-1" aria-hidden="true"><img src="img/reviews.jpg" alt="" loading="lazy"></a><h3>Reading film reviews</h3><p>A neural network that tells good film reviews from bad ones. Write one and see which words change its mind.</p><div class="links"><a class="btn" href="reviews/index.html">Try the model</a></div></div></div>
+<div class="links wide"><a class="btn alt" href="university.html">All university projects</a></div></div></section>
+<section class="band tint"><div class="in"><h2>From General Assembly</h2><p style="margin-top:16px">Projects from the data science bootcamp I’m taking now.</p>
+<div class="more" style="margin-top:32px"><div><h3>Predicting rents in Bahrain</h3><p>A model trained on 27,763 listings, off by about BD 98 a month on average.</p></div><div><h3>Bahrain’s exports and aluminium</h3><p>What 147,612 trade records say about growth, and what it depends on.</p></div><div><h3>Recipe manager</h3><p>Tell it what’s in your kitchen and it ranks what you can cook.</p></div></div>
+<div class="links"><a class="btn alt" href="bootcamp.html">See the bootcamp projects</a></div></div></section>
+</main>
+<footer id="contact" class="band"><div class="in">
+<div><h2>Say hello</h2><p>LinkedIn is the best place to reach me.</p></div>
+<ul><li><a href="https://www.linkedin.com/in/abdulaziz-alhasan/">LinkedIn</a></li><li><a href="https://github.com/az87iz">GitHub</a></li></ul>
+</div></footer>
+<script src="table.js"></script>
+</body>
+</html>

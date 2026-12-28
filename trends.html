@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trend prediction · Abdulaziz Alhasan</title>
+<meta name="claude:search" content="Write-up of a final-year research project testing whether YouTube comment sentiment helps predict surges in Google searches in Saudi Arabia and the United States, with result charts. Green and white. Also known as a dissertation or capstone summary.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Figtree:wght@400;600&display=swap">
+<link rel="stylesheet" href="site.css">
+
+</head>
+<body>
+<nav class="nav" aria-label="Main"><a href="index.html">Abdulaziz Alhasan</a><a href="university.html" aria-current=page>University projects</a><a href="bootcamp.html">General Assembly</a><a href="about.html">About</a></nav>
+
+<header class="band head"><div class="in"><h1>Can YouTube comments predict what people search next?</h1><p>My final project. The short answer is no, and showing that properly was most of the work.</p><p class="with">Python, scikit-learn, XGBoost, XLM-T, YouTube Data API</p><div class="links"><a href="https://github.com/az87iz/cm3070-regional-trend-prediction">Code and data on GitHub</a></div></div></header>
+<main><section class="band"><div class="in">
+<div class="prose"><h2>The question</h2><div><p>Each week, some topics jump on Google. I wanted to know whether the mood of YouTube comments about a topic helps predict that jump a week ahead, and whether the answer differs between Saudi Arabia and the US.</p><p>I called it a surge when a topic’s search growth landed in the top 20% for its region.</p></div></div>
+<div class="prose"><h2>What I built</h2><div><p>A pipeline that collects comments and search data, scores each comment’s sentiment in Arabic or English, and turns both into weekly features. It scored 262,390 comments.</p><p>I trained logistic regression, random forest and XGBoost with and without sentiment, so its effect could be measured on its own.</p></div></div>
+<div class="prose"><h2>What happened</h2><div><figure><figcaption>How well each approach spots a surge (ROC-AUC, 0.5 is a coin flip)</figcaption><div class="row"><span>Repeat last week</span><div class="track"><i style="width:13.6%"></i><b>0.517</b></div></div><div class="row hot"><span>Search history</span><div class="track"><i style="width:70.4%"></i><b>0.588</b></div></div><div class="row"><span>History + sentiment</span><div class="track"><i style="width:61.6%"></i><b>0.577</b></div></div><p class=note>Logistic regression on 509 held-out topic-weeks. Bars start at 0.5.</p></figure><p>Past search patterns were modestly better than guessing. Adding sentiment gave no reliable gain in either country.</p></div></div>
+<div class="prose"><h2>Why I trust it</h2><div><p>The score did move a little when I added sentiment, so I resampled the results thousands of times to see whether that could be chance. It could.</p><p>I also labelled a sample of comments by hand to check that the sentiment model was reading them properly.</p></div></div>
+</div></section></main>
+<footer id="contact" class="band"><div class="in">
+<div><h2>Say hello</h2><p>LinkedIn is the best place to reach me.</p></div>
+<ul><li><a href="https://www.linkedin.com/in/abdulaziz-alhasan/">LinkedIn</a></li><li><a href="https://github.com/az87iz">GitHub</a></li></ul>
+</div></footer>
+
+</body>
+</html>

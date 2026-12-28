@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Snooker</title>
+<script src="libraries/p5.min.js"></script>
+<script src="libraries/matter.js"></script>
+<style>
+body{margin:0;min-height:100vh;background:#202020;color:#fff;font:16px/1.5 system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px;box-sizing:border-box}
+main{width:min(100%,1230px,calc((100vh - 210px)*1.952))}
+canvas{width:100%!important;height:auto!important;display:block;touch-action:none}
+nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+button,a{position:static!important;font:inherit;min-height:44px;padding:0 16px;border:1px solid #777;border-radius:8px;background:#333;color:#fff;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+p{margin:0;max-width:62ch;text-align:center;color:#ddd}
+</style>
+</head>
+<body>
+<nav id="modes">
+<a href="../university.html">Back to projects</a>
+<button data-k="1">Standard rack</button><button data-k="2">Random reds</button><button data-k="3">Random reds and colours</button>
+</nav>
+<main></main>
+<p>Pick a layout, then press on the white ball, pull back and let go. If you pot the white, click inside the D to put it back.</p>
+<script src="global.js"></script>
+<script src="physics.js"></script>
+<script src="balls.js"></script>
+<script src="drawing.js"></script>
+<script src="logic.js"></script>
+<script src="input.js"></script>
+<script src="messages.js"></script>
+<script src="main.js"></script>
+<script>
+// Page controls only: each button sends the number key the game already listens for.
+const press=k=>window.dispatchEvent(new KeyboardEvent('keydown',{key:k,keyCode:48+ +k,which:48+ +k}));
+document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{press(b.dataset.k);b.blur()});
+</script>
+</body>
+</html>

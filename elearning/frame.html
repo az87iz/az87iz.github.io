@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>eLearning page</title></head><body><script>
+// Shows one page of the site and hands clicks, forms and chat sockets to the page around it.
+(() => {
+  const up = m => parent.postMessage(m, '*'), socks = {};
+  let url = '/', n = 0;
+  const abs = u => { const x = new URL(u || url, 'http://localhost' + url); return x.host === 'localhost' ? x.pathname + x.search : null; };
+  class Sock {
+    static OPEN = 1;
+    constructor(u) { this.readyState = 0; this.id = Date.now() + '-' + Math.random(); socks[this.id] = this; up({ do: 'open', id: this.id, url: u }); }
+    send(text) { up({ do: 'send', id: this.id, text }); }
+    close() { up({ do: 'close', id: this.id }); }
+  }
+  const b64 = f => new Promise(r => { const x = new FileReader(); x.onload = () => r(x.result.split(',')[1] || ''); x.readAsDataURL(f); });
+  const listen = () => {
+    addEventListener('message', e => {
+      if (e.source !== parent) return;
+      const m = e.data, s = socks[m.ws];
+      if (s) { if (m.event === 'open') s.readyState = 1; if (m.event === 'close') s.readyState = 3; s['on' + m.event]?.({ data: m.data }); }
+      if (m.html !== undefined) show(m);
+    });
+    document.addEventListener('click', e => {
+      const a = e.target.closest?.('a[href]'); if (!a) return;
+      const h = a.getAttribute('href'); if (h[0] === '#' || h.startsWith('javascript:')) return;
+      const u = abs(h); if (u) { e.preventDefault(); up({ do: 'page', url: u }); } else { a.target = '_blank'; a.rel = 'noopener'; }
+    }, true);
+    document.addEventListener('submit', async e => {
+      e.preventDefault();
+      const f = e.target, u = abs(f.getAttribute('action')), d = new FormData(f, e.submitter), fields = [], files = [];
+      for (const [k, v] of d) if (typeof v === 'string') fields.push([k, v]); else if (v.name) files.push([k, v.name, v.type || 'application/octet-stream', await b64(v)]);
+      if ((f.getAttribute('method') || 'get').toLowerCase() === 'get') up({ do: 'page', url: u.split('?')[0] + '?' + new URLSearchParams(fields) });
+      else up({ do: 'page', method: 'POST', url: u, fields, files });
+    }, true);
+  };
+  const show = m => {
+    url = m.url; window.WebSocket = Sock;
+    document.open(); listen(); document.write(m.html); document.close();
+    let done = 0; const shown = () => done++ || setTimeout(() => up({ shown: 1 }), 90);
+    addEventListener('load', shown); setTimeout(shown, 2500);
+  };
+  listen(); up({ ready: 1 });
+})();
+</script></body></html>

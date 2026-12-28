@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>eLearning platform · Abdulaziz Alhasan</title>
+<meta name="claude:search" content="A working eLearning website running inside the page: sign in as a student, teacher or admin, enrol in courses, post updates, upload material and chat live between two windows. A browser window on a dark stage with a write-up below. Also known as a course platform or learning management system demo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Figtree:wght@400;600&display=swap">
+<link rel="stylesheet" href="../site.css">
+<style>
+#boot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:center;color:#f2f6f2}#boot[hidden]{display:none}#boot img{border-radius:10px;opacity:.8}
+#boot p{margin:14px 0 22px}#progress label{display:block;font-weight:600;margin-bottom:10px}progress{width:100%;height:12px;accent-color:#2bff88}
+#tools,#windows,#hint{display:none}.on #tools{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:18px;color:#fff}.on #windows{display:grid;gap:18px}.on #hint{display:block;color:#a5b3aa;font-size:15px;margin-top:16px}
+.win{background:#e4e8e5;color:#14201a;border-radius:12px;overflow:hidden}.win[hidden]{display:none}
+.chrome{display:flex;align-items:center;gap:8px;padding:6px 10px}.addr{flex:1;background:#fff;border-radius:99px;padding:7px 16px;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.win button{font:600 15px Figtree,sans-serif;color:inherit;background:none;border:0;min-height:44px;min-width:44px;cursor:pointer;border-radius:8px;padding:0 10px}.win button:hover{background:#cfd6d1}
+.back svg{display:block;margin:auto}.view{position:relative;height:min(76vh,760px);background:#f8fafc}.view iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.view .next{visibility:hidden}
+.busy .view{opacity:.6;transition:opacity .2s .25s}.quick{display:none;overflow-x:auto;border-top:1px solid #c8d0ca}.quick button{flex:none}
+.who{display:flex;flex-wrap:wrap;align-items:center;gap:2px;padding:4px 12px;font-size:15px}.who button{text-decoration:underline;text-underline-offset:4px}
+.two .quick{display:flex}@media(min-width:1000px){.on #windows.two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.quick{display:flex}#boot{grid-template-columns:minmax(0,1fr)}#boot img{display:none}}
+dialog{border:0;border-radius:14px;padding:28px;max-width:min(640px,92vw);background:var(--bg);color:var(--ink)}dialog::backdrop{background:#000a}dialog pre{white-space:pre-wrap;background:light-dark(#eef2ee,#1a2720);padding:16px;border-radius:8px;font-size:14px;max-height:50vh;overflow:auto}#file-size{color:var(--dim);margin:8px 0 16px}</style>
+</head>
+<body>
+<nav class="nav" aria-label="Main"><a href="../index.html">Abdulaziz Alhasan</a><a href="../university.html" aria-current=page>University projects</a><a href="../bootcamp.html">General Assembly</a><a href="../about.html">About</a></nav>
+
+<header class="band head"><div class="in"><h1>eLearning platform</h1><p>Teachers run courses, students enrol and leave feedback, and everyone can chat live. This is the real Django project, not a mock-up.</p><p class="with">Django, Django REST Framework, Channels and WebSockets, Tailwind CSS</p></div></header>
+<main><section class="band stage"><div class="in">
+<div id="boot"><img src="../img/elearning.jpg" alt="" width="626" height="566"><div><h2>Start the site</h2><p>Your browser downloads Python and runs the server itself. The first start is about a 15 MB download and usually takes under a minute.</p><button class="btn" id="start" type="button">Start the site</button><div id="progress" hidden><label for="bar" id="step">Starting</label><progress id="bar" max="100" value="2"></progress><button class="btn" id="retry" type="button" hidden>Try again</button></div></div></div>
+<div id="tools"><button class="btn" id="chat" type="button">Open a chat between a student and a teacher</button><button class="btn alt" id="one" type="button" hidden>Back to one window</button></div>
+<div id="windows"><div class="win" id="win-a"><div class="chrome"><button class="back" aria-label="Back"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M11 3 5 9l6 6" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></button><span class="addr">elearning/</span></div><div class="quick"><button data-go="/">Home</button><button data-go="/courses/">Courses</button><button data-go="/chat/">Chat</button><button data-go="/notifications/">Notifications</button></div><div class="view"></div><div class="who"><span>Sign in as</span><button data-as="student4">a student</button><button data-as="Sarah1">a teacher</button><button data-as="admin">the admin</button><button data-go="/accounts/signup/">someone new</button></div></div><div class="win" id="win-b" hidden><div class="chrome"><button class="back" aria-label="Back"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M11 3 5 9l6 6" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></button><span class="addr">elearning/</span></div><div class="quick"><button data-go="/">Home</button><button data-go="/courses/">Courses</button><button data-go="/chat/">Chat</button><button data-go="/notifications/">Notifications</button></div><div class="view"></div><div class="who"><span>Sign in as</span><button data-as="student4">a student</button><button data-as="Sarah1">a teacher</button><button data-as="admin">the admin</button><button data-go="/accounts/signup/">someone new</button></div></div></div>
+<p id="hint">Everything you change stays in this tab and resets when you reload. The people and courses are made up.</p>
+</div></section>
+<section class="band"><div class="in">
+<div class="prose"><h2>Things to try</h2><ul><li>As a student, enrol in a course. Then sign in as its teacher and open the notifications.</li><li>As a teacher, create a course or upload material to one. Enrolled students are told about it.</li><li>Open the two-window chat and send a message from either side.</li><li>Sign in as the admin and search for a user to suspend them.</li></ul></div>
+<div class="prose"><h2>How it’s built</h2><div><p>Six Django apps cover accounts, profiles, courses, status updates, notifications and chat. Teachers and students get different permissions, and there’s a REST API for courses and users.</p><p>Chat runs over WebSockets. Each message is saved, sent to both people at once, and turned into a notification.</p></div></div>
+<div class="prose"><h2>What’s different here</h2><div><p>The project’s own pages, models and chat code run unchanged. Only the parts that need a server are swapped: Redis, which passes chat messages around, is replaced by an in-memory version, and no email is sent.</p></div></div>
+</div></section></main>
+<dialog id="file"><h3 id="file-name"></h3><p id="file-size"></p><div id="file-body"></div><button class="btn" id="file-close" type="button">Close</button></dialog>
+<footer id="contact" class="band"><div class="in">
+<div><h2>Say hello</h2><p>LinkedIn is the best place to reach me.</p></div>
+<ul><li><a href="https://www.linkedin.com/in/abdulaziz-alhasan/">LinkedIn</a></li><li><a href="https://github.com/az87iz">GitHub</a></li></ul>
+</div></footer>
+<script src="app.js"></script>
+</body>
+</html>

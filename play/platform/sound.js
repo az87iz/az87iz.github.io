@@ -1,0 +1,5 @@
+// The original played sound files. Here short tones stand in for them, so the sketch runs unchanged.
+let audioCtx; const tone = (notes, type = 'square') => { audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)(); if (audioCtx.state !== 'running') { audioCtx.resume(); return; } notes.forEach((f, i) => { const o = audioCtx.createOscillator(), g = audioCtx.createGain(), t = audioCtx.currentTime + i * .08; o.type = type; o.frequency.value = f; g.gain.setValueAtTime(.05, t); g.gain.exponentialRampToValueAtTime(.001, t + .14); o.connect(g).connect(audioCtx.destination); o.start(t); o.stop(t + .15); }); };
+const tunes = { jump: [320, 480], coin: [880, 1175], flagpole: [523, 659, 784, 1047], die: [300, 200, 130], gameover: [260, 220, 180, 140] };
+function soundFormats() {}
+function loadSound(path) { const n = path.match(/(\w+)\.\w+$/)[1]; let last = -1e9; return { setVolume() {}, loop() {}, play() { if (performance.now() - last < 1500 && n !== 'jump' && n !== 'coin') return; last = performance.now(); if (tunes[n]) tone(tunes[n]); } }; }

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gatiya · Abdulaziz Alhasan</title>
+<meta name="claude:search" content="Project page for a phone app that splits group trip costs, with screenshots of balances, receipt items and settling up, and how each part works. Black with bright green. Also known as a bill splitter or shared expenses app.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Figtree:wght@400;600&display=swap">
+<link rel="stylesheet" href="site.css">
+
+</head>
+<body>
+<nav class="nav" aria-label="Main"><a href="index.html">Abdulaziz Alhasan</a><a href="university.html" aria-current=page>University projects</a><a href="bootcamp.html">General Assembly</a><a href="about.html">About</a></nav>
+
+<main><section class="band dark"><div class="in"><div class="t"><h1>Gatiya <span lang="ar" dir="rtl">قطية</span></h1>
+<p>A phone app that splits the cost of a group trip. One person logs what everyone spends, and Gatiya works out who owes whom in as few payments as it can. It works offline and nobody has to sign up.</p>
+<p>It started as SplitAway, my mobile development project, and I’ve kept building it since.</p>
+<p class="with">React Native, Expo, TypeScript, SQLite, Cloudflare Workers, Claude API</p>
+<div class="links"><a class="btn" href="https://gatiya.splitaway-receipt-reader.workers.dev/">See the Gatiya site</a></div></div><div class="phones"><img src="img/02-overview.jpg" width="585" height="1266" alt="Gatiya overview: BHD 305.500 spent, with each person’s balance"><img src="img/07-items.jpg" width="585" height="1266" alt="Receipt items, each with the names of the people sharing it"><img src="img/04-settle.jpg" width="585" height="1266" alt="Settle up screen with three suggested payments"></div></div></section>
+<section class="band"><div class="in">
+<div class="prose"><h2>Reading receipts</h2><div><p>Photograph a receipt and AI lists the items, so each person pays for what they ordered. You check every line before it’s used.</p><p>The photo goes through a small Cloudflare Worker, which keeps the API key off the phone.</p></div></div>
+<div class="prose"><h2>Checking what the AI writes</h2><div><p>At the end of a trip the app can write a short recap. It checks each number in the text against the real totals, and throws the text away if one doesn’t match.</p></div></div>
+<div class="prose"><h2>Getting the money right</h2><div><p>It handles all six Gulf currencies, including the three-decimal ones like the Bahraini dinar.</p><p>More than 340 automated tests cover the splitting, rounding and settling up.</p></div></div>
+</div></section></main>
+<footer id="contact" class="band"><div class="in">
+<div><h2>Say hello</h2><p>LinkedIn is the best place to reach me.</p></div>
+<ul><li><a href="https://www.linkedin.com/in/abdulaziz-alhasan/">LinkedIn</a></li><li><a href="https://github.com/az87iz">GitHub</a></li></ul>
+</div></footer>
+
+</body>
+</html>

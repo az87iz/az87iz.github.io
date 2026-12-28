@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Snooker</title>
-<script src="libraries/p5.min.js"></script>
-<script src="libraries/matter.js"></script>
+<script src="libraries/p5.min.js?v=3af01ec8"></script>
+<script src="libraries/matter.js?v=016f1080"></script>
 <style>
 body{margin:0;min-height:100vh;background:#202020;color:#fff;font:16px/1.5 system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px;box-sizing:border-box}
 main{width:min(100%,1230px,calc((100vh - 210px)*1.952))}
@@ -22,14 +22,14 @@ p{margin:0;max-width:62ch;text-align:center;color:#ddd}
 </nav>
 <main></main>
 <p>Pick a layout, then press on the white ball, pull back and let go. If you pot the white, click inside the D to put it back.</p>
-<script src="global.js"></script>
-<script src="physics.js"></script>
-<script src="balls.js"></script>
-<script src="drawing.js"></script>
-<script src="logic.js"></script>
-<script src="input.js"></script>
-<script src="messages.js"></script>
-<script src="main.js"></script>
+<script src="global.js?v=692b26fc"></script>
+<script src="physics.js?v=e07a72d8"></script>
+<script src="balls.js?v=19923e5a"></script>
+<script src="drawing.js?v=3d047c81"></script>
+<script src="logic.js?v=d1eadb7d"></script>
+<script src="input.js?v=25a804db"></script>
+<script src="messages.js?v=76f05e1a"></script>
+<script src="main.js?v=9f9f5fd9"></script>
 <script>
 // Page controls only: each button sends the number key the game already listens for.
 const press=k=>window.dispatchEvent(new KeyboardEvent('keydown',{key:k,keyCode:48+ +k,which:48+ +k}));
